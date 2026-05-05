@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f5f6fa;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .form-row {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create User</h1>
+        <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-row">
+                    <label>Name:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-row">
+                    <label>Preferred Category:</label>
+                    <input type="text" name="preferred_category" placeholder="Java / AI / Music" required>
+                </div>
+                <div class="form-row">
+                    <label>Preferred Priority:</label>
+                    <select name="preferred_priority">
+                        <option value="HIGH">HIGH</option>
+                        <option value="MEDIUM" selected>MEDIUM</option>
+                        <option value="LOW">LOW</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Notification Type:</label>
+                    <select name="notification_type">
+                        <option value="EMAIL">EMAIL</option>
+                        <option value="SMS">SMS</option>
+                        <option value="APP" selected>APP</option>
+                    </select>
+                </div>
+                <button type="submit">Create User</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

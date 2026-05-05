@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart YouTube Notification System - Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f5f6fa;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header-card,
+        .section-card,
+        .video-card {
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .nav-links a {
+            margin-right: 10px;
+        }
+        .search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .search-row input {
+            min-width: 260px;
+            padding: 8px;
+        }
+        .video-meta {
+            margin-top: 8px;
+            color: #333333;
+        }
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-card">
+            <h1>Smart YouTube Notification System</h1>
+            <h2>Dashboard</h2>
+            <div class="nav-links">
+                {% if request.user.is_authenticated %}
+                    <span>Welcome, <strong>{{ request.user.username }}</strong></span>
+                    <a href="{% url 'create_channel' %}">Create Channel</a>
+                    <a href="{% url 'upload_video' %}">Upload Video</a>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>Search Videos</h3>
+            <form method="get" action="{% url 'search' %}" class="search-row">
+                <input type="text" name="q" placeholder="Search by title or category" value="{{ query }}">
+                <button type="submit">Search</button>
+                <a href="{% url 'dashboard' %}">Clear</a>
+            </form>
+        </div>
+
+        {% if request.user.is_authenticated %}
+            <div class="section-card">
+                <h3>Your Notifications</h3>
+                {% if notifications %}
+                    <ul>
+                        {% for notification in notifications %}
+                            <li>
+                                {% if notification.type == "SMS" %}
+                                    📩 SMS:
+                                {% elif notification.type == "EMAIL" %}
+                                    📧 Email:
+                                {% else %}
+                                    📱 App:
+                                {% endif %}
+                                "{{ notification.message }}" ({{ notification.timestamp }})
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No notifications yet.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <h2>All Videos</h2>
+        {% if videos %}
+            {% for video in videos %}
+                <div class="video-card">
+                    <h3>{{ video.title }}</h3>
+                    <div class="video-meta">
+                        <strong>Channel:</strong>
+                        <a href="{% url 'channel_page' video.channel.id %}">{{ video.channel.name }}</a>
+                    </div>
+                    <div class="video-meta">
+                        <strong>Category:</strong> {{ video.category }}
+                    </div>
+                    <div class="video-meta">
+                        <strong>Priority:</strong> {{ video.priority }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="section-card">
+                <p>No videos found.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

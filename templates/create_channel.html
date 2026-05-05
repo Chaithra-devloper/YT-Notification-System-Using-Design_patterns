@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Channel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f5f6fa;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input, button {
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        input {
+            width: 100%;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create Channel</h1>
+        <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                <label>Channel Name:</label>
+                <input type="text" name="name" required>
+                <button type="submit">Create Channel</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

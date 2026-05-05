@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Channel - {{ channel.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f5f6fa;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .inline-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        select, button {
+            padding: 8px;
+        }
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Channel: {{ channel.name }}</h1>
+            <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+        </div>
+
+        <div class="card">
+            <h2>Subscription</h2>
+            {% if request.user.is_authenticated %}
+                {% if is_subscribed %}
+                    <p><strong>Current Preferences</strong></p>
+                    <p><strong>Category:</strong> {{ subscription.preferred_category }}</p>
+                    <p><strong>Priority:</strong> {{ subscription.preferred_priority }}</p>
+                    <p><strong>Notification Type:</strong> {{ subscription.notification_type }}</p>
+                    <form method="post" action="{% url 'unsubscribe' channel.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Unsubscribe</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'subscribe' channel.id %}">
+                        {% csrf_token %}
+                        <p>
+                            <label>Preferred Category</label><br>
+                            <input type="text" name="preferred_category" required>
+                        </p>
+                        <p>
+                            <label>Preferred Priority</label><br>
+                            <select name="preferred_priority" required>
+                                <option value="HIGH">HIGH</option>
+                                <option value="MEDIUM" selected>MEDIUM</option>
+                                <option value="LOW">LOW</option>
+                            </select>
+                        </p>
+                        <p>
+                            <label>Notification Type</label><br>
+                            <select name="notification_type" required>
+                                <option value="EMAIL">EMAIL</option>
+                                <option value="SMS">SMS</option>
+                                <option value="APP" selected>APP</option>
+                            </select>
+                        </p>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <p>Please <a href="{% url 'login' %}">login</a> to subscribe.</p>
+            {% endif %}
+        <h2>Videos</h2>
+        {% if videos %}
+            {% for video in videos %}
+                <div class="card">
+                    <h3>{{ video.title }}</h3>
+                    <p><strong>Category:</strong> {{ video.category }}</p>
+                    <p><strong>Priority:</strong> {{ video.priority }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p>No videos uploaded on this channel yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

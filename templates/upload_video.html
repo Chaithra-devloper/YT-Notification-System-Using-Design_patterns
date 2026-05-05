@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Video</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f5f6fa;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .form-row {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Upload Video</h1>
+        <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-row">
+                    <label>Title:</label>
+                    <input type="text" name="title" required>
+                </div>
+                <div class="form-row">
+                    <label>Category:</label>
+                    <input type="text" name="category" placeholder="Java / AI / Music" required>
+                </div>
+                <div class="form-row">
+                    <label>Priority:</label>
+                    <select name="priority">
+                        <option value="HIGH">HIGH</option>
+                        <option value="MEDIUM" selected>MEDIUM</option>
+                        <option value="LOW">LOW</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Channel:</label>
+                    <select name="channel_id" required>
+                        <option value="">-- Select Channel --</option>
+                        {% for channel in channels %}
+                            <option value="{{ channel.id }}">{{ channel.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit">Upload Video</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
